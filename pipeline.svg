@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1210" height="790" viewBox="0 0 1210 790" font-family="Helvetica, Arial, sans-serif">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2d3748"/></marker>
+<marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#718096"/></marker>
+</defs>
+<rect width="1210" height="790" fill="#ffffff"/>
+<text x="25" y="42" font-size="24" font-weight="700" fill="#1a202c">secure-evm-final: election pipeline</text>
+<text x="25" y="68" font-size="14" fill="#4a5568">Votes are encrypted on the voter's machine, summed while still encrypted, and only the final totals are decrypted, by any 2 of 3 trustees. Anyone can re-check every step.</text>
+<rect x="25" y="100" width="230" height="270" rx="10" fill="#ffffff" stroke="#4a5568" stroke-width="2"/>
+<path d="M25,110 a10,10 0 0 1 10,-10 h210 a10,10 0 0 1 10,10 v38 h-230 z" fill="#4a5568"/>
+<circle cx="45" cy="124" r="11" fill="#ffffff"/>
+<text x="45" y="128.5" font-size="13" font-weight="700" text-anchor="middle" fill="#4a5568">1</text>
+<text x="63" y="121" font-size="15" font-weight="700" fill="#ffffff">Setup</text>
+<text x="63" y="139" font-size="11.5" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#ffffff" fill-opacity="0.9">setup_election.py</text>
+<text x="37" y="170" font-size="12.5" font-weight="700" fill="#1a202c">2-of-3 Pedersen DKG (P-256)</text>
+<text x="49" y="187.5" font-size="12.5" fill="#2d3748">election key h = x·G</text>
+<text x="49" y="205.0" font-size="12.5" fill="#2d3748">x is never held by anyone</text>
+<text x="37" y="222.5" font-size="12.5" fill="#2d3748">Ed25519 keys: 5 voters + server</text>
+<text x="37" y="240.0" font-size="12.5" fill="#2d3748">One-time CA issues TLS cert,</text>
+<text x="49" y="257.5" font-size="12.5" fill="#2d3748">CA private key thrown away</text>
+<text x="37" y="275.0" font-size="12.5" font-weight="700" fill="#1a202c">Outputs</text>
+<text x="37" y="292.5" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#2d3748">election_params.json</text>
+<text x="37" y="310.0" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#2d3748">public/ca_cert.pem</text>
+<text x="37" y="327.5" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#2d3748">trustees/trustee_{1,2,3}.json</text>
+<rect x="37" y="340" width="78.3" height="20" rx="10" fill="#fff5f5" stroke="#c53030"/>
+<text x="76.15" y="354.5" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">Defends #10</text>
+<rect x="335" y="100" width="230" height="270" rx="10" fill="#ffffff" stroke="#2b6cb0" stroke-width="2"/>
+<path d="M335,110 a10,10 0 0 1 10,-10 h210 a10,10 0 0 1 10,10 v38 h-230 z" fill="#2b6cb0"/>
+<circle cx="355" cy="124" r="11" fill="#ffffff"/>
+<text x="355" y="128.5" font-size="13" font-weight="700" text-anchor="middle" fill="#2b6cb0">2</text>
+<text x="373" y="121" font-size="15" font-weight="700" fill="#ffffff">Cast a ballot</text>
+<text x="373" y="139" font-size="11.5" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#ffffff" fill-opacity="0.9">voter.py</text>
+<text x="347" y="170" font-size="12.5" fill="#2d3748">Choice → one-hot vector [0,1,0]</text>
+<text x="347" y="187.5" font-size="12.5" font-weight="700" fill="#1a202c">EC ElGamal per candidate</text>
+<text x="359" y="205.0" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#2d3748">(r·G, m·G + r·h)</text>
+<text x="347" y="222.5" font-size="12.5" font-weight="700" fill="#1a202c">Zero-knowledge proofs</text>
+<text x="359" y="240.0" font-size="12.5" fill="#2d3748">each slot is 0 or 1 (CDS OR)</text>
+<text x="359" y="257.5" font-size="12.5" fill="#2d3748">slots sum to 1 (Chaum-Pedersen)</text>
+<text x="359" y="275.0" font-size="12.5" fill="#2d3748">strong Fiat-Shamir, SHA-512</text>
+<text x="347" y="292.5" font-size="12.5" font-weight="700" fill="#1a202c">Ed25519 signs the whole ballot</text>
+<text x="347" y="310.0" font-size="12.5" fill="#2d3748">--audit: Benaloh spot-check</text>
+<rect x="347" y="340" width="90.89999999999999" height="20" rx="10" fill="#fff5f5" stroke="#c53030"/>
+<text x="392.45" y="354.5" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">Defends #8 #9</text>
+<rect x="645" y="100" width="230" height="270" rx="10" fill="#ffffff" stroke="#2f855a" stroke-width="2"/>
+<path d="M645,110 a10,10 0 0 1 10,-10 h210 a10,10 0 0 1 10,10 v38 h-230 z" fill="#2f855a"/>
+<circle cx="665" cy="124" r="11" fill="#ffffff"/>
+<text x="665" y="128.5" font-size="13" font-weight="700" text-anchor="middle" fill="#2f855a">3</text>
+<text x="683" y="121" font-size="15" font-weight="700" fill="#ffffff">Accept or reject</text>
+<text x="683" y="139" font-size="11.5" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#ffffff" fill-opacity="0.9">server.py</text>
+<text x="657" y="170" font-size="12.5" font-weight="700" fill="#1a202c">TLS 1.3, pinned to election CA</text>
+<text x="657" y="187.5" font-size="12.5" fill="#2d3748">0  exact structure, no extra fields</text>
+<text x="657" y="205.0" font-size="12.5" fill="#2d3748">1  voter is registered</text>
+<text x="657" y="222.5" font-size="12.5" fill="#2d3748">2  Ed25519 signature valid</text>
+<text x="657" y="240.0" font-size="12.5" fill="#2d3748">3  one ciphertext per candidate</text>
+<text x="657" y="257.5" font-size="12.5" fill="#2d3748">4  points on curve, not identity</text>
+<text x="657" y="275.0" font-size="12.5" fill="#2d3748">5  zero-knowledge proofs valid</text>
+<text x="657" y="292.5" font-size="12.5" fill="#2d3748">6  one ballot per voter (atomic)</text>
+<text x="657" y="310.0" font-size="12.5" fill="#2d3748">Any failure → REJECTED</text>
+<rect x="657" y="340" width="191.7" height="20" rx="10" fill="#fff5f5" stroke="#c53030"/>
+<text x="752.85" y="354.5" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">Defends #1 #2 #3 #4 #5 #7 #11</text>
+<rect x="955" y="100" width="230" height="270" rx="10" fill="#ffffff" stroke="#6b46c1" stroke-width="2"/>
+<path d="M955,110 a10,10 0 0 1 10,-10 h210 a10,10 0 0 1 10,10 v38 h-230 z" fill="#6b46c1"/>
+<circle cx="975" cy="124" r="11" fill="#ffffff"/>
+<text x="975" y="128.5" font-size="13" font-weight="700" text-anchor="middle" fill="#6b46c1">4</text>
+<text x="993" y="121" font-size="15" font-weight="700" fill="#ffffff">Bulletin board</text>
+<text x="993" y="139" font-size="11.5" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#ffffff" fill-opacity="0.9">public/board.jsonl</text>
+<text x="967" y="170" font-size="12.5" font-weight="700" fill="#1a202c">Append-only, hash-chained</text>
+<text x="979" y="187.5" font-size="12.5" fill="#2d3748">each entry stores SHA-256</text>
+<text x="979" y="205.0" font-size="12.5" fill="#2d3748">of the previous entry</text>
+<text x="967" y="222.5" font-size="12.5" font-weight="700" fill="#1a202c">Every entry signed (Ed25519)</text>
+<text x="979" y="240.0" font-size="12.5" fill="#2d3748">by the server</text>
+<text x="967" y="257.5" font-size="12.5" fill="#2d3748">Signed entry = voter's receipt</text>
+<text x="967" y="275.0" font-size="12.5" fill="#2d3748">Sealed by a close entry when</text>
+<text x="979" y="292.5" font-size="12.5" fill="#2d3748">the server shuts down</text>
+<text x="967" y="310.0" font-size="12.5" fill="#2d3748">Public: anyone can read it</text>
+<line x1="255" y1="220" x2="335" y2="220" stroke="#2d3748" stroke-width="2" marker-end="url(#ar)"/>
+<text x="295.0" y="178" font-size="11.5" text-anchor="middle" fill="#2d3748">params, h,</text>
+<text x="295.0" y="193" font-size="11.5" text-anchor="middle" fill="#2d3748">voter key,</text>
+<text x="295.0" y="208" font-size="11.5" text-anchor="middle" fill="#2d3748">CA cert</text>
+<line x1="565" y1="220" x2="645" y2="220" stroke="#2d3748" stroke-width="2" marker-end="url(#ar)"/>
+<text x="605.0" y="178" font-size="11.5" text-anchor="middle" fill="#2d3748">signed</text>
+<text x="605.0" y="193" font-size="11.5" text-anchor="middle" fill="#2d3748">ballot</text>
+<text x="605.0" y="208" font-size="11.5" text-anchor="middle" fill="#2d3748">(TLS 1.3)</text>
+<line x1="645" y1="280" x2="565" y2="280" stroke="#718096" stroke-width="2" marker-end="url(#arg)"/>
+<text x="605.0" y="302" font-size="11.5" text-anchor="middle" fill="#718096">signed</text>
+<text x="605.0" y="317" font-size="11.5" text-anchor="middle" fill="#718096">receipt</text>
+<line x1="875" y1="220" x2="955" y2="220" stroke="#2d3748" stroke-width="2" marker-end="url(#ar)"/>
+<text x="915.0" y="193" font-size="11.5" text-anchor="middle" fill="#2d3748">append</text>
+<text x="915.0" y="208" font-size="11.5" text-anchor="middle" fill="#2d3748">+ sign</text>
+<line x1="1070.0" y1="370" x2="1070.0" y2="467" stroke="#2d3748" stroke-width="2" marker-end="url(#ar)"/>
+<text x="1080.0" y="414" font-size="11.5" text-anchor="start" fill="#2d3748">sealed board</text>
+<text x="1080.0" y="429" font-size="11.5" text-anchor="start" fill="#2d3748">(election closed)</text>
+<rect x="955" y="470" width="230" height="240" rx="10" fill="#ffffff" stroke="#c05621" stroke-width="2"/>
+<path d="M955,480 a10,10 0 0 1 10,-10 h210 a10,10 0 0 1 10,10 v38 h-230 z" fill="#c05621"/>
+<circle cx="975" cy="494" r="11" fill="#ffffff"/>
+<text x="975" y="498.5" font-size="13" font-weight="700" text-anchor="middle" fill="#c05621">5</text>
+<text x="993" y="491" font-size="15" font-weight="700" fill="#ffffff">Decrypt (any 2 of 3)</text>
+<text x="993" y="509" font-size="11.5" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#ffffff" fill-opacity="0.9">trustee.py --id 1 / 3</text>
+<text x="967" y="540" font-size="12.5" fill="#2d3748">Re-verify the whole board</text>
+<text x="967" y="557.5" font-size="12.5" fill="#2d3748">Refuse unless closed and</text>
+<text x="979" y="575.0" font-size="12.5" fill="#2d3748">at least min_ballots (3)</text>
+<text x="967" y="592.5" font-size="12.5" font-weight="700" fill="#1a202c">Add all ballots while encrypted</text>
+<text x="967" y="610.0" font-size="12.5" fill="#2d3748">Partial decryption with own</text>
+<text x="979" y="627.5" font-size="12.5" fill="#2d3748">share + Chaum-Pedersen proof</text>
+<text x="967" y="645.0" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#2d3748">→ public/shares/trustee_i.json</text>
+<rect x="967" y="680" width="72.0" height="20" rx="10" fill="#fff5f5" stroke="#c53030"/>
+<text x="1003.0" y="694.5" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">Defends #6</text>
+<rect x="645" y="470" width="230" height="240" rx="10" fill="#ffffff" stroke="#975a16" stroke-width="2"/>
+<path d="M645,480 a10,10 0 0 1 10,-10 h210 a10,10 0 0 1 10,10 v38 h-230 z" fill="#975a16"/>
+<circle cx="665" cy="494" r="11" fill="#ffffff"/>
+<text x="665" y="498.5" font-size="13" font-weight="700" text-anchor="middle" fill="#975a16">6</text>
+<text x="683" y="491" font-size="15" font-weight="700" fill="#ffffff">Tally</text>
+<text x="683" y="509" font-size="11.5" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#ffffff" fill-opacity="0.9">tally.py</text>
+<text x="657" y="540" font-size="12.5" fill="#2d3748">Re-verify the board</text>
+<text x="657" y="557.5" font-size="12.5" fill="#2d3748">Check every share's proof</text>
+<text x="669" y="575.0" font-size="12.5" fill="#2d3748">(invalid shares are ignored)</text>
+<text x="657" y="592.5" font-size="12.5" font-weight="700" fill="#1a202c">Lagrange-combine 2 shares</text>
+<text x="669" y="610.0" font-size="12.5" fill="#2d3748">→ m·G for each candidate</text>
+<text x="657" y="627.5" font-size="12.5" fill="#2d3748">Small discrete log → counts</text>
+<text x="657" y="645.0" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#2d3748">→ public/results.json</text>
+<rect x="335" y="470" width="230" height="240" rx="10" fill="#ffffff" stroke="#2c7a7b" stroke-width="2"/>
+<path d="M335,480 a10,10 0 0 1 10,-10 h210 a10,10 0 0 1 10,10 v38 h-230 z" fill="#2c7a7b"/>
+<circle cx="355" cy="494" r="11" fill="#ffffff"/>
+<text x="355" y="498.5" font-size="13" font-weight="700" text-anchor="middle" fill="#2c7a7b">7</text>
+<text x="373" y="491" font-size="15" font-weight="700" fill="#ffffff">Published result</text>
+<text x="373" y="509" font-size="11.5" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#ffffff" fill-opacity="0.9">public/results.json</text>
+<text x="347" y="540" font-size="12.5" font-weight="700" fill="#1a202c">Alice 2 · Bob 2 · Carol 1</text>
+<text x="347" y="557.5" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#2d3748">ballots_counted: 5</text>
+<text x="347" y="575.0" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#2d3748">trustees_used:   [1, 3]</text>
+<text x="347" y="592.5" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#2d3748">board_head:      5933a526…</text>
+<text x="347" y="610.0" font-size="12.5" fill="#2d3748"></text>
+<text x="347" y="627.5" font-size="12.5" fill="#2d3748">Only these totals are ever</text>
+<text x="359" y="645.0" font-size="12.5" fill="#2d3748">decrypted. No single ballot</text>
+<text x="359" y="662.5" font-size="12.5" fill="#2d3748">is opened.</text>
+<rect x="25" y="470" width="230" height="240" rx="10" fill="#ffffff" stroke="#1a202c" stroke-width="2"/>
+<path d="M25,480 a10,10 0 0 1 10,-10 h210 a10,10 0 0 1 10,10 v38 h-230 z" fill="#1a202c"/>
+<circle cx="45" cy="494" r="11" fill="#ffffff"/>
+<text x="45" y="498.5" font-size="13" font-weight="700" text-anchor="middle" fill="#1a202c">8</text>
+<text x="63" y="491" font-size="15" font-weight="700" fill="#ffffff">Verify (anyone)</text>
+<text x="63" y="509" font-size="11.5" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#ffffff" fill-opacity="0.9">verify.py</text>
+<text x="37" y="540" font-size="12.5" font-weight="700" fill="#1a202c">Universal verification</text>
+<text x="49" y="557.5" font-size="12.5" font-weight="700" fill="#2f855a">✓</text>
+<text x="65" y="557.5" font-size="12.5" fill="#2d3748">DKG transcript</text>
+<text x="49" y="575.0" font-size="12.5" font-weight="700" fill="#2f855a">✓</text>
+<text x="65" y="575.0" font-size="12.5" fill="#2d3748">board chain + signatures</text>
+<text x="49" y="592.5" font-size="12.5" font-weight="700" fill="#2f855a">✓</text>
+<text x="65" y="592.5" font-size="12.5" fill="#2d3748">every ballot's ZK proofs</text>
+<text x="49" y="610.0" font-size="12.5" font-weight="700" fill="#2f855a">✓</text>
+<text x="65" y="610.0" font-size="12.5" fill="#2d3748">trustee decryption proofs</text>
+<text x="49" y="627.5" font-size="12.5" font-weight="700" fill="#2f855a">✓</text>
+<text x="65" y="627.5" font-size="12.5" fill="#2d3748">recomputed = published</text>
+<text x="37" y="645.0" font-size="12.5" font-weight="700" fill="#1a202c">Individual: --receipt</text>
+<text x="49" y="662.5" font-size="12.5" fill="#2d3748">my ballot is on the board</text>
+<text x="37" y="680.0" font-size="12.5" font-weight="700" fill="#1a202c">→ VERIFIED</text>
+<line x1="955" y1="580" x2="875" y2="580" stroke="#2d3748" stroke-width="2" marker-end="url(#ar)"/>
+<text x="915.0" y="553" font-size="11.5" text-anchor="middle" fill="#2d3748">2 shares</text>
+<text x="915.0" y="568" font-size="11.5" text-anchor="middle" fill="#2d3748">+ proofs</text>
+<line x1="645" y1="580" x2="565" y2="580" stroke="#2d3748" stroke-width="2" marker-end="url(#ar)"/>
+<text x="605.0" y="568" font-size="11.5" text-anchor="middle" fill="#2d3748">publish</text>
+<line x1="335" y1="580" x2="255" y2="580" stroke="#718096" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arg)"/>
+<text x="295.0" y="568" font-size="11.5" text-anchor="middle" fill="#718096">re-check</text>
+<line x1="140.0" y1="470" x2="140.0" y2="374" stroke="#718096" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arg)"/>
+<text x="150.0" y="414" font-size="11.5" fill="#718096">reads params, board,</text>
+<text x="150.0" y="429" font-size="11.5" fill="#718096">shares, results</text>
+<line x1="25" y1="728" x2="1185" y2="728" stroke="#e2e8f0"/>
+<rect x="25" y="736" width="78" height="20" rx="10" fill="#fff5f5" stroke="#c53030"/>
+<text x="64" y="750.5" font-size="11" font-weight="700" text-anchor="middle" fill="#c53030">Defends #N</text>
+<text x="113" y="750" font-size="12.5" fill="#4a5568">= the step that stops <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">attacks/attackN_*.py</tspan>.   Known limit: attack 5d (vote selling by keeping r) still succeeds; the scheme is not receipt-free.</text>
+<line x1="910" y1="770" x2="940" y2="770" stroke="#718096" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="948" y="774" font-size="12" fill="#4a5568">dashed = read-only check</text>
+</svg>

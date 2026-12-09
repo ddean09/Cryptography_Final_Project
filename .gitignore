@@ -10,3 +10,46 @@ env/
 # Election secrets (voter signing keys) - never commit
 secure-evm-elgamal/keys/
 secure-evm-elgamal/tally.json
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Election secrets: never commit
+keys/
+trustees/
+
+# Generated per election
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments
+.env
+.venv/
+venv/
+env/
+
+# macOS and IDE files
+.DS_Store
+.idea/
+
+# Election secrets - never commit
+keys/
+trustees/
+
+# Generated election data
+election_params.json
+tally.json
+public/
+receipts/
+
+# Temporary attack data
+attacks/_scratch/
+election_params.json
+public/
+receipts/
+attacks/_scratch/
