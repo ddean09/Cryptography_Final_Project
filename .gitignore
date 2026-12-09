@@ -6,3 +6,7 @@ __pycache__/
 venv/
 env/
 .DS_Store
+
+# Election secrets (voter signing keys) - never commit
+secure-evm-elgamal/keys/
+secure-evm-elgamal/tally.json
