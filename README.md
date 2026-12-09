@@ -37,5 +37,3 @@ The demo takes approximately one minute. The public election records can also be
 ## Research and Limitations
 
 This project is an educational prototype, not a production-ready voting system. It does not provide full receipt-freeness, coercion resistance, or post-quantum security, and its demonstration key generation and curve implementation have deployment limitations.
-
-For detailed cryptographic explanations, attack analysis, and limitations, see the [research report](docs/research_report.md).
