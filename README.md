@@ -34,6 +34,3 @@ bash run_demo.sh
 
 The demo takes approximately one minute. The public election records can also be independently checked using `python3 verify.py` after an election is completed.
 
-## Research and Limitations
-
-This project is an educational prototype, not a production-ready voting system. It does not provide full receipt-freeness, coercion resistance, or post-quantum security, and its demonstration key generation and curve implementation have deployment limitations.
